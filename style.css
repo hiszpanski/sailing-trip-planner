@@ -8,6 +8,26 @@
   --accent: #4aa3ff;
   --accent-2: #63d2b2;
   --danger: #ff6b6b;
+  --map-bg: #0a1020;
+  --motor: #f2a541;
+  --hover: #273a5e;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --panel-2: #eef2f8;
+    --border: #d6deea;
+    --text: #152038;
+    --muted: #5a6b85;
+    --accent: #1f6fd0;
+    --accent-2: #1f9e7a;
+    --danger: #d4423a;
+    --map-bg: #dfe6ef;
+    --motor: #c07a10;
+    --hover: #dfe7f4;
+  }
 }
 
 * {
@@ -119,7 +139,7 @@ button {
 }
 
 button:hover {
-  background: #273a5e;
+  background: var(--hover);
   border-color: var(--accent);
 }
 
@@ -218,6 +238,81 @@ button:disabled {
   border-bottom: none;
 }
 
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.breakdown {
+  margin-top: 12px;
+}
+
+.bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--panel-2);
+  margin-bottom: 8px;
+}
+
+.bar-sail {
+  background: var(--accent-2);
+}
+
+.bar-motor {
+  background: var(--motor);
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend b {
+  color: var(--text);
+  font-weight: 600;
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.sw.sail { background: var(--accent-2); }
+.sw.motor { background: var(--motor); }
+
+#wind-status.error {
+  color: var(--danger);
+}
+
+#wind-status.ok {
+  color: var(--accent-2);
+}
+
 .stat-label {
   color: var(--muted);
   font-size: 12px;
@@ -232,11 +327,11 @@ button:disabled {
 #map {
   height: 100vh;
   width: 100%;
-  background: #0a1020;
+  background: var(--map-bg);
 }
 
 .leaflet-container {
-  background: #0a1020;
+  background: var(--map-bg);
 }
 
 .wp-marker {
